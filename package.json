@@ -4,8 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "start": "expo start",
-    "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
+    "android": "set \"ANDROID_HOME=%LOCALAPPDATA%\\Android\\Sdk\" && set \"ANDROID_SDK_ROOT=%LOCALAPPDATA%\\Android\\Sdk\" && set \"PATH=%LOCALAPPDATA%\\Android\\Sdk\\platform-tools;%LOCALAPPDATA%\\Android\\Sdk\\emulator;%PATH%\" && expo start --android --port 8083",
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint"

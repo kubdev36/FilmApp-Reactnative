@@ -1,33 +1,60 @@
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Tabs } from 'expo-router';
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: '#fff',
+        tabBarInactiveTintColor: '#858585',
+        tabBarStyle: {
+          backgroundColor: '#050505',
+          borderTopColor: '#242424',
+          borderTopWidth: 1,
+          height: 76,
+          paddingBottom: 10,
+          paddingTop: 8,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '800',
+          marginTop: 1,
+        },
+        tabBarItemStyle: {
+          borderRadius: 8,
+        },
         headerShown: false,
         tabBarButton: HapticTab,
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Trang chu',
+          tabBarIcon: ({ color }) => <MaterialIcons size={26} name="home" color={color} />,
         }}
       />
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Moi & hot',
+          tabBarIcon: ({ color }) => <MaterialIcons size={25} name="local-fire-department" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="my-list"
+        options={{
+          title: 'Cua toi',
+          tabBarIcon: ({ color }) => <MaterialIcons size={24} name="playlist-add-check" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="downloads"
+        options={{
+          title: 'Tai xuong',
+          tabBarIcon: ({ color }) => <MaterialIcons size={24} name="file-download" color={color} />,
         }}
       />
     </Tabs>
